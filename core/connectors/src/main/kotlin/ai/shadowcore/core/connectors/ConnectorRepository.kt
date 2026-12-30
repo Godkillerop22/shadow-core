@@ -41,6 +41,10 @@ class ConnectorRepository(private val context: Context) {
         tokens.saveClientCredentials(provider, clientId, clientSecret)
     }
 
+    fun storedClientId(provider: Provider): String? = tokens.clientId(provider)
+
+    fun storedClientSecret(provider: Provider): String? = tokens.clientSecret(provider)
+
     fun saveBotToken(provider: Provider, token: String) {
         tokens.saveBotToken(provider, token)
         statuses[provider] = "Bot token saved — send a test message to verify."

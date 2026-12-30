@@ -12,6 +12,9 @@ import androidx.security.crypto.MasterKey
  */
 object SecurePrefs {
 
+    /** Key under which the user's Gemini API key is stored (never bundled). */
+    const val KEY_GEMINI_API_KEY = "gemini_api_key"
+
     @Volatile
     private var instance: SharedPreferences? = null
 
