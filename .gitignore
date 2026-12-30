@@ -1,0 +1,20 @@
+# Build outputs
+build/
+.gradle/
+
+# IDE
+.idea/
+*.iml
+
+# Android tooling
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS noise
+.DS_Store
+
+# NOTE: keystore/debug.keystore is intentionally committed so that every
+# machine and CI produce debug APKs with the same signature. It is a
+# debug-only key and must never be used for release builds.
