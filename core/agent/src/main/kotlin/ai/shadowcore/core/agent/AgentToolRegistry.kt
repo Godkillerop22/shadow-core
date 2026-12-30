@@ -6,7 +6,7 @@ package ai.shadowcore.core.agent
  * provides the launch button and shows the output. Arg shapes follow each
  * tool's documented non-interactive mode and can be tuned per tool.
  */
-data class AgentTool(
+data class CliTool(
     val id: String,
     val displayName: String,
     val binaryName: String,
@@ -16,7 +16,7 @@ data class AgentTool(
 
 object AgentToolRegistry {
 
-    val tools: List<AgentTool> = listOf(
+    val tools: List<CliTool> = listOf(
         AgentTool(
             id = "opencode",
             displayName = "OpenCode",
@@ -54,5 +54,5 @@ object AgentToolRegistry {
         ),
     )
 
-    fun byId(id: String): AgentTool? = tools.firstOrNull { it.id == id }
+    fun byId(id: String): CliTool? = tools.firstOrNull { it.id == id }
 }

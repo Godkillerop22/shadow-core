@@ -95,7 +95,7 @@ class TermuxBridge(private val context: Context) {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
             )
 
-            receiver = object : BroadcastReceiver() {
+            val receiver = object : BroadcastReceiver() {
                 override fun onReceive(receivedContext: Context, intent: Intent) {
                     runCatching { context.unregisterReceiver(this) }
                     val stdout = intent.getStringExtra(EXTRA_STDOUT).orEmpty()

@@ -39,7 +39,7 @@ class BuilderSession(private val bridge: TermuxBridge) {
         changed?.invoke()
     }
 
-    fun postPrompt(tool: AgentTool, prompt: String) {
+    fun postPrompt(tool: CliTool, prompt: String) {
         entries += Message(Role.USER, prompt, tool.id)
         if (inFlight) {
             entries += Message(Role.SYSTEM, "A command is already running — wait for it to finish before starting another one.")
