@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label">Shadow Core Automation</string>
+    <string name="notification_listener_label">Shadow Core Notifications</string>
+
+    <!-- Shown verbatim on the system accessibility consent screen. -->
+    <string name="accessibility_service_description">Shadow Core uses this to read the text and controls visible on your screen and, only when you ask, to tap, type, scroll or open apps on your behalf. It works generically with any app\'s visible controls. It never targets one specific app\'s private UI. Every automated action is logged to a history screen you can review and revoke, and anything that could send, pay or delete always asks you to confirm first.</string>
+</resources>

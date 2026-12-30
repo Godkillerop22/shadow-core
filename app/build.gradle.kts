@@ -17,7 +17,9 @@ android {
     }
 
     signingConfigs {
-        create("debug") {
+        // AGP pre-creates the "debug" config; we just point it at the
+        // committed debug keystore so every build signs identically.
+        getByName("debug") {
             storeFile = rootProject.file("keystore/debug.keystore")
             storePassword = "android"
             keyAlias = "shadowcore-debug"

@@ -22,5 +22,9 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:memory"))
+
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.okhttp)
+    implementation(libs.androidx.browser)
 }

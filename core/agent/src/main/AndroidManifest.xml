@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Termux's official bridge: Shadow Core only *launches* CLIs the user
+         installed and signed into themselves, exactly like a terminal would. -->
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND" />
+
+    <application>
+    </application>
+
+    <queries>
+        <package android:name="com.termux" />
+    </queries>
+</manifest>
