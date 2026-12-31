@@ -78,7 +78,10 @@ class OAuthEngine(private val client: OkHttpClient = OkHttpClient()) {
             .header("Accept", "application/json")
             .post(form.build())
         if (provider.usesBasicAuth) {
-            request.header("Authorization", Credentials.basic(creds.clientId, creds.clientSecret))
+            request.header(
+                "Authorization",
+                okhttp3.Credentials.basic(creds.clientId, creds.clientSecret),
+            )
         }
         client.newCall(request.build()).execute().use { response ->
             val body = response.body?.string().orEmpty()
