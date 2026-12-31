@@ -14,6 +14,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 
+
 /**
  * Generic accessibility automation. Reads whatever is visible on screen and,
  * only when the user asks, can:
@@ -66,12 +67,14 @@ class ShadowAccessibilityService : AccessibilityService() {
         return ScreenNode.from(root, maxDepth = maxDepth)
     }
 
-    fun visibleTexts(limit: Int = 200): List<String> =
-        snapshot()?.all()
-            ?.mapNotNull { it.visibleLabel().takeIf(String::isNotEmpty) }
-            ?.distinct()
-            ?.take(limit)
-            .orEmpty()
+    fun visibleTexts(limit: Int = 200): List<String> {
+        val tree = snapshot() ?: return emptyList()
+        return tree.all()
+            .mapNotNull { node -> node.visibleLabel().takeIf(String::isNotEmpty) }
+            .distinct()
+            .take(limit)
+            .toList()
+    }
 
     // ---- actions ----
 
@@ -253,21 +256,21 @@ class ShadowAccessibilityService : AccessibilityService() {
         return dispatchGestureAwaiting(gesture)
     }
 
-    private fun dispatchGestureAwaiting(gesture: GestureDescription): Boolean =
+    private suspend fun dispatchGestureAwaiting(gesture: GestureDescription): Boolean =
         suspendCancellableCoroutine { continuation ->
             val dispatched = dispatchGesture(
                 gesture,
                 object : GestureResultCallback() {
                     override fun onCompleted(gestureDescription: GestureDescription?) {
-                        if (continuation.isActive) continuation.resume(true)
+                        if (continuation.isActive) continuation.resumeWith(Result.success(true))
                     }
 
                     override fun onCancelled(gestureDescription: GestureDescription?) {
-                        if (continuation.isActive) continuation.resume(false)
+                        if (continuation.isActive) continuation.resumeWith(Result.success(false))
                     }
                 },
                 null,
             )
-            if (!dispatched && continuation.isActive) continuation.resume(false)
+            if (!dispatched && continuation.isActive) continuation.resumeWith(Result.success(false))
         }
 }

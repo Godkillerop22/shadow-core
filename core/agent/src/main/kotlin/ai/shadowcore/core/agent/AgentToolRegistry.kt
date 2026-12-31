@@ -17,35 +17,35 @@ data class CliTool(
 object AgentToolRegistry {
 
     val tools: List<CliTool> = listOf(
-        AgentTool(
+        CliTool(
             id = "opencode",
             displayName = "OpenCode",
             binaryName = "opencode",
             blurb = "Free / bring-your-own-key coding agent CLI",
             argsForPrompt = { prompt -> listOf("run", prompt) },
         ),
-        AgentTool(
+        CliTool(
             id = "claude",
             displayName = "Claude Code",
             binaryName = "claude",
             blurb = "Anthropic's CLI — you sign in yourself inside Termux",
             argsForPrompt = { prompt -> listOf("-p", prompt) },
         ),
-        AgentTool(
+        CliTool(
             id = "codex",
             displayName = "Codex CLI",
             binaryName = "codex",
             blurb = "OpenAI's CLI — you sign in yourself inside Termux",
             argsForPrompt = { prompt -> listOf("exec", prompt) },
         ),
-        AgentTool(
+        CliTool(
             id = "rea",
             displayName = "REA",
             binaryName = "rea",
             blurb = "Android reverse-engineering MCP (morluto/rea, MIT)",
             argsForPrompt = { prompt -> listOf(prompt) },
         ),
-        AgentTool(
+        CliTool(
             id = "craft-anything",
             displayName = "Craft Anything",
             binaryName = "craft-anything",
