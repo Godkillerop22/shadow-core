@@ -237,7 +237,7 @@ class ShadowAccessibilityService : AccessibilityService() {
         return null
     }
 
-    private fun dispatchTap(x: Int, y: Int): Boolean {
+    private suspend fun dispatchTap(x: Int, y: Int): Boolean {
         val path = Path().apply { moveTo(x.toFloat(), y.toFloat()) }
         val gesture = GestureDescription.Builder()
             .addStroke(GestureDescription.StrokeDescription(path, 0, 60))
@@ -245,7 +245,7 @@ class ShadowAccessibilityService : AccessibilityService() {
         return dispatchGestureAwaiting(gesture)
     }
 
-    private fun dispatchSwipe(fromX: Int, fromY: Int, toX: Int, toY: Int): Boolean {
+    private suspend fun dispatchSwipe(fromX: Int, fromY: Int, toX: Int, toY: Int): Boolean {
         val path = Path().apply {
             moveTo(fromX.toFloat(), fromY.toFloat())
             lineTo(toX.toFloat(), toY.toFloat())
